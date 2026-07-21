@@ -1,0 +1,82 @@
+{% extends 'admin_dashboard/base_admin.html.twig' %}
+
+{% block title %}Clients{% endblock %}
+
+{% block admin_body %}
+
+<h1 style="font-size: 24px; margin-bottom: 4px;">Clients</h1>
+<p style="color: var(--tt-gray); font-size: 14px; margin-bottom: 24px;">
+    {{ totalResultats|number_format(0, ',', ' ') }} client{{ totalResultats > 1 ? 's' }} trouvé{{ totalResultats > 1 ? 's' }}
+</p>
+
+<form method="get" style="display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;">
+    <div style="position: relative; flex: 1; min-width: 220px;">
+        <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--tt-gray); font-size: 14px;"></i>
+        <input type="text" name="q" value="{{ recherche }}" placeholder="Rechercher par nom, prénom ou email..."
+               style="width: 100%; padding: 11px 14px 11px 38px; border: 1.5px solid #E5E7EB; border-radius: 10px; font-size: 14px;">
+    </div>
+
+    <select name="gouvernorat" style="padding: 11px 14px; border: 1.5px solid #E5E7EB; border-radius: 10px; font-size: 14px; background: white; min-width: 180px;">
+        <option value="">Tous les gouvernorats</option>
+        {% for g in gouvernorats %}
+            <option value="{{ g }}" {{ gouvernoratSelectionne == g ? 'selected' }}>{{ g }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" style="width: auto; margin-top: 0; padding: 11px 22px; background: var(--tt-navy); color: white; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer;">
+        Filtrer
+    </button>
+</form>
+
+<div style="background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(10,31,110,0.06);">
+    <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+        <thead>
+            <tr style="background: #F5F6FA; text-align: left;">
+                <th style="padding: 12px 20px; color: var(--tt-gray); font-weight: 600; font-size: 12px; text-transform: uppercase;">Nom</th>
+                <th style="padding: 12px 20px; color: var(--tt-gray); font-weight: 600; font-size: 12px; text-transform: uppercase;">Email</th>
+                <th style="padding: 12px 20px; color: var(--tt-gray); font-weight: 600; font-size: 12px; text-transform: uppercase;">Téléphone</th>
+                <th style="padding: 12px 20px; color: var(--tt-gray); font-weight: 600; font-size: 12px; text-transform: uppercase;">Gouvernorat</th>
+                <th style="padding: 12px 20px; color: var(--tt-gray); font-weight: 600; font-size: 12px; text-transform: uppercase;">Abonnement</th>
+                <th style="padding: 12px 20px; color: var(--tt-gray); font-weight: 600; font-size: 12px; text-transform: uppercase;">Inscrit le</th>
+                <th style="padding: 12px 20px;"></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for client in clients %}
+            <tr style="border-top: 1px solid #F0F0F0;">
+                <td style="padding: 14px 20px; font-weight: 600; color: var(--tt-navy);">{{ client.prenom }} {{ client.nom }}</td>
+                <td style="padding: 14px 20px; color: var(--tt-gray);">{{ client.email }}</td>
+                <td style="padding: 14px 20px; color: var(--tt-gray);">{{ client.telephone }}</td>
+                <td style="padding: 14px 20px;">
+                    <span style="background: rgba(10,31,110,0.06); color: var(--tt-navy); font-size: 12px; padding: 4px 10px; border-radius: 6px;">{{ client.gouvernorat }}</span>
+                </td>
+                <td style="padding: 14px 20px; color: var(--tt-gray);">{{ client.type_abonnement }}</td>
+                <td style="padding: 14px 20px; color: var(--tt-gray);">{{ client.date_inscription|date('d/m/Y') }}</td>
+                <td style="padding: 14px 20px;">
+                    <a href="{{ path('app_admin_client_show', {id: client.id}) }}" style="color: var(--tt-navy); text-decoration: none; font-size: 13px;">
+                        Voir <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i>
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" style="padding: 30px; text-align: center; color: var(--tt-gray);">Aucun client trouvé.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if nbPages > 1 %}
+<div style="display: flex; justify-content: center; gap: 6px; margin-top: 20px;">
+    {% for p in 1..nbPages %}
+        <a href="{{ path('app_admin_clients', {q: recherche, gouvernorat: gouvernoratSelectionne, page: p}) }}"
+           style="padding: 8px 14px; border-radius: 8px; text-decoration: none; font-size: 14px;
+                  {{ p == page ? 'background: var(--tt-navy); color: white;' : 'background: white; color: var(--tt-navy); border: 1px solid #E5E7EB;' }}">
+            {{ p }}
+        </a>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}

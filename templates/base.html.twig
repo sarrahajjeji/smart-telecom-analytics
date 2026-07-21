@@ -1,24 +1,269 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Smart Telecom Analytics{% endblock %}</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --tt-navy: #0A1F6E;
+            --tt-navy-light: #16308F;
+            --tt-cyan: #12D6C4;
+            --tt-purple-start: #7B2FF7;
+            --tt-purple-end: #C026D3;
+            --tt-pink: #E6007E;
+            --tt-gray: #6B7280;
+            --tt-bg: #F5F6FA;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--tt-bg);
+            color: var(--tt-navy);
+        }
+        header {
+            background: var(--tt-navy);
+            padding: 14px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        .logo-mark {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--tt-cyan), var(--tt-purple-start));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-mark i {
+            color: white;
+            font-size: 18px;
+        }
+        .logo-text {
+            color: white;
+            font-weight: 700;
+            font-size: 17px;
+            white-space: nowrap;
+        }
+        header nav {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        header nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: color 0.2s;
+        }
+        header nav a:hover {
+            color: var(--tt-cyan);
+        }
+        .badge-user {
+            background: rgba(18, 214, 196, 0.15);
+            color: var(--tt-cyan);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-right: 12px;
+            white-space: nowrap;
+        }
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+        .auth-wrapper {
+            min-height: calc(100vh - 68px);
+            display: flex;
+        }
+        .auth-visual {
+            flex: 1;
+            background: linear-gradient(160deg, var(--tt-navy) 0%, var(--tt-purple-start) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            color: white;
+        }
+        .auth-visual i {
+            font-size: 64px;
+            color: var(--tt-cyan);
+            margin-bottom: 24px;
+        }
+        .auth-visual h2 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .auth-visual p {
+            color: rgba(255,255,255,0.75);
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.6;
+            max-width: 320px;
+        }
+        .auth-form-side {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            overflow-y: auto;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px 0;
+        }
+        .container h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+        .container .subtitle {
+            color: var(--tt-gray);
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+        label {
+            display: block;
+            margin-top: 16px;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: var(--tt-gray);
+            font-weight: 600;
+        }
+        .input-icon {
+            position: relative;
+        }
+        .input-icon i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--tt-gray);
+            font-size: 15px;
+        }
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 13px 14px 13px 40px;
+            border: 1.5px solid #E5E7EB;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: border-color 0.2s;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--tt-cyan);
+        }
+        select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1.5px solid #E5E7EB;
+            border-radius: 10px;
+            font-size: 15px;
+            background: white;
+            color: var(--tt-navy);
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+        }
+        select:focus {
+            outline: none;
+            border-color: var(--tt-cyan);
+        }
+        button, .btn {
+            width: 100%;
+            margin-top: 26px;
+            padding: 14px;
+            background: var(--tt-navy);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+        button:hover, .btn:hover {
+            background: var(--tt-purple-start);
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+        .alert-danger {
+            background: #FCEBEB;
+            color: #A32D2D;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .link-secondary {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            color: var(--tt-gray);
+            text-decoration: none;
+        }
+        .link-secondary:hover {
+            color: var(--tt-navy);
+        }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 18px;
+            font-size: 13px;
+            color: var(--tt-gray);
+        }
+        .checkbox-row input {
+            width: auto;
+        }
 
-        {% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphpHotReload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
+        @media (max-width: 800px) {
+            .auth-visual { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="{{ path('app_home') }}" class="logo">
+            <div class="logo-mark"><i class="fa-solid fa-tower-broadcast"></i></div>
+            <span class="logo-text">Smart Telecom Analytics</span>
+        </a>
+        <nav>
+            {% if app.user %}
+                <span class="badge-user"><i class="fa-solid fa-user"></i> {{ app.user.userIdentifier }}</span>
+                <a href="{{ path('app_logout') }}">Déconnexion</a>
+            {% else %}
+                <a href="{{ path('app_login') }}">Connexion</a>
+                <a href="{{ path('app_register') }}">Inscription</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
         {% block body %}{% endblock %}
-    </body>
+    </main>
+</body>
 </html>

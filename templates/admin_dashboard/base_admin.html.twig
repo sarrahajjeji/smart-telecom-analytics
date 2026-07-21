@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Admin - Smart Telecom Analytics{% endblock %}</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --tt-navy: #0A1F6E;
+            --tt-navy-light: #16308F;
+            --tt-cyan: #12D6C4;
+            --tt-purple-start: #7B2FF7;
+            --tt-purple-end: #C026D3;
+            --tt-pink: #E6007E;
+            --tt-gray: #6B7280;
+            --tt-bg: #F5F6FA;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--tt-bg);
+            color: var(--tt-navy);
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            min-width: 240px;
+            background: var(--tt-navy);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+        }
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 20px 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 16px;
+        }
+        .sidebar-logo-mark {
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--tt-cyan), var(--tt-purple-start));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sidebar-logo-mark i {
+            color: white;
+            font-size: 16px;
+        }
+        .sidebar-logo-text {
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+        }
+        .sidebar-nav {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 0 12px;
+        }
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            color: rgba(255,255,255,0.65);
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.15s, color 0.15s;
+        }
+        .sidebar-link i {
+            width: 18px;
+            text-align: center;
+            font-size: 15px;
+        }
+        .sidebar-link:hover {
+            background: rgba(255,255,255,0.06);
+            color: white;
+        }
+        .sidebar-link.active {
+            background: rgba(18, 214, 196, 0.15);
+            color: var(--tt-cyan);
+            font-weight: 600;
+        }
+        .sidebar-link.disabled {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        .sidebar-section-label {
+            color: rgba(255,255,255,0.35);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 16px 14px 6px;
+        }
+
+        .admin-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .admin-topbar {
+            background: white;
+            border-bottom: 1px solid #E5E7EB;
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 16px;
+        }
+        .admin-topbar .badge-user {
+            background: rgba(10, 31, 110, 0.06);
+            color: var(--tt-navy);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            max-width: 220px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .admin-topbar a.logout {
+            color: var(--tt-gray);
+            text-decoration: none;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .admin-topbar a.logout:hover {
+            color: var(--tt-navy);
+        }
+
+        .admin-content {
+            flex: 1;
+            padding: 32px;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar { width: 72px; min-width: 72px; }
+            .sidebar-logo-text, .sidebar-link span, .sidebar-section-label { display: none; }
+            .sidebar-link { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-mark"><i class="fa-solid fa-tower-broadcast"></i></div>
+                <span class="sidebar-logo-text">Smart Telecom</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="{{ path('app_admin_dashboard') }}" class="sidebar-link {{ app.request.get('_route') == 'app_admin_dashboard' ? 'active' }}">
+                    <i class="fa-solid fa-chart-pie"></i><span>Tableau de bord</span>
+                </a>
+                <a href="{{ path('app_admin_clients') }}" class="sidebar-link {{ app.request.get('_route') == 'app_admin_clients' ? 'active' }}">
+                    <i class="fa-solid fa-users"></i><span>Clients</span>
+                </a>
+                <a href="{{ path('app_admin_consommations') }}" class="sidebar-link {{ app.request.get('_route') starts with 'app_admin_consommation' ? 'active' }}">
+                    <i class="fa-solid fa-signal"></i><span>Consommations</span>
+                </a>
+
+                <div class="sidebar-section-label">Data & IA</div>
+                <a href="{{ path('app_admin_churn') }}" class="sidebar-link {{ app.request.get('_route') == 'app_admin_churn' ? 'active' }}">
+                    <i class="fa-solid fa-user-clock"></i><span>Risque de churn</span>
+                </a>
+                <a href="{{ path('app_admin_segmentation') }}" class="sidebar-link {{ app.request.get('_route') == 'app_admin_segmentation' ? 'active' }}">
+                    <i class="fa-solid fa-layer-group"></i><span>Segmentation</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="admin-main">
+            <div class="admin-topbar">
+                <span class="badge-user" title="{{ app.user.userIdentifier }}"><i class="fa-solid fa-user"></i> {{ app.user.userIdentifier }}</span>
+                <a href="{{ path('app_logout') }}" class="logout">Déconnexion</a>
+            </div>
+
+            <div class="admin-content">
+                {% block admin_body %}{% endblock %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

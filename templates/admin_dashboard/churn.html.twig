@@ -1,0 +1,78 @@
+{% extends 'admin_dashboard/base_admin.html.twig' %}
+
+{% block title %}Risque de churn{% endblock %}
+
+{% block admin_body %}
+
+<h1 style="font-size: 24px; margin-bottom: 4px;">Risque de résiliation (Churn)</h1>
+<p style="color: var(--tt-gray); font-size: 14px; margin-bottom: 24px;">
+    Prédictions générées par le modèle Random Forest
+</p>
+
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; max-width: 700px;">
+    <a href="{{ path('app_admin_churn', {niveau: 'eleve'}) }}" style="text-decoration: none;">
+        <div style="background: white; border-radius: 14px; padding: 18px; box-shadow: 0 2px 12px rgba(10,31,110,0.06); border: 2px solid {{ niveau == 'eleve' ? '#A32D2D' : 'transparent' }};">
+            <p style="font-size: 12px; color: var(--tt-gray); margin-bottom: 4px;">Risque élevé</p>
+            <p style="font-size: 24px; font-weight: 700; color: #A32D2D;">{{ compteurs.eleve }}</p>
+        </div>
+    </a>
+    <a href="{{ path('app_admin_churn', {niveau: 'moyen'}) }}" style="text-decoration: none;">
+        <div style="background: white; border-radius: 14px; padding: 18px; box-shadow: 0 2px 12px rgba(10,31,110,0.06); border: 2px solid {{ niveau == 'moyen' ? '#B8860B' : 'transparent' }};">
+            <p style="font-size: 12px; color: var(--tt-gray); margin-bottom: 4px;">Risque moyen</p>
+            <p style="font-size: 24px; font-weight: 700; color: #B8860B;">{{ compteurs.moyen }}</p>
+        </div>
+    </a>
+    <a href="{{ path('app_admin_churn', {niveau: 'faible'}) }}" style="text-decoration: none;">
+        <div style="background: white; border-radius: 14px; padding: 18px; box-shadow: 0 2px 12px rgba(10,31,110,0.06); border: 2px solid {{ niveau == 'faible' ? '#27500A' : 'transparent' }};">
+            <p style="font-size: 12px; color: var(--tt-gray); margin-bottom: 4px;">Risque faible</p>
+            <p style="font-size: 24px; font-weight: 700; color: #27500A;">{{ compteurs.faible }}</p>
+        </div>
+    </a>
+</div>
+
+{% if niveau %}
+<a href="{{ path('app_admin_churn') }}" style="display: inline-block; margin-bottom: 16px; color: var(--tt-gray); font-size: 14px; text-decoration: none;">
+    <i class="fa-solid fa-xmark"></i> Retirer le filtre
+</a>
+{% endif %}
+
+<div style="background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(10,31,110,0.06);">
+    <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+        <thead>
+            <tr style="background: #F5F6FA; text-align: left;">
+                <th style="padding: 12px 20px; color: var(--tt-gray); font-weight: 600; font-size: 12px; text-transform: uppercase;">Client</th>
+                <th style="padding: 12px 20px; color: var(--tt-gray); font-weight: 600; font-size: 12px; text-transform: uppercase;">Gouvernorat</th>
+                <th style="padding: 12px 20px; color: var(--tt-gray); font-weight: 600; font-size: 12px; text-transform: uppercase;">Probabilité</th>
+                <th style="padding: 12px 20px; color: var(--tt-gray); font-weight: 600; font-size: 12px; text-transform: uppercase;">Niveau</th>
+                <th style="padding: 12px 20px;"></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in clients %}
+            <tr style="border-top: 1px solid #F0F0F0;">
+                <td style="padding: 12px 20px; font-weight: 600;">{{ c.prenom }} {{ c.nom }}</td>
+                <td style="padding: 12px 20px; color: var(--tt-gray);">{{ c.gouvernorat }}</td>
+                <td style="padding: 12px 20px; color: var(--tt-gray);">{{ (c.probabilite_churn * 100)|round(1) }}%</td>
+                <td style="padding: 12px 20px;">
+                    {% if c.niveau_risque == 'eleve' %}
+                        <span style="color: #A32D2D; background: #FCEBEB; font-size: 12px; padding: 3px 10px; border-radius: 6px;">Élevé</span>
+                    {% elseif c.niveau_risque == 'moyen' %}
+                        <span style="color: #B8860B; background: #FDF2D9; font-size: 12px; padding: 3px 10px; border-radius: 6px;">Moyen</span>
+                    {% else %}
+                        <span style="color: #27500A; background: #EAF3DE; font-size: 12px; padding: 3px 10px; border-radius: 6px;">Faible</span>
+                    {% endif %}
+                </td>
+                <td style="padding: 12px 20px;">
+                    <a href="{{ path('app_admin_client_show', {id: c.id}) }}" style="color: var(--tt-navy); text-decoration: none; font-size: 13px;">
+                        Voir <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i>
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" style="padding: 30px; text-align: center; color: var(--tt-gray);">Aucun résultat.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

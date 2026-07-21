@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+<div class="auth-wrapper">
+    <div class="auth-visual">
+        <i class="fa-solid fa-chart-line"></i>
+        <h2>Rejoignez la plateforme</h2>
+        <p>Suivez votre consommation, vos factures et gérez votre abonnement en toute simplicité.</p>
+    </div>
+
+    <div class="auth-form-side">
+        <div class="container">
+            <h1>Créer un compte</h1>
+            <p class="subtitle">Quelques informations pour commencer</p>
+
+            {{ form_start(registrationForm) }}
+                <label for="{{ registrationForm.nom.vars.id }}">Nom</label>
+                <div class="input-icon">
+                    <i class="fa-solid fa-user"></i>
+                    {{ form_widget(registrationForm.nom, {'attr': {'placeholder': 'Ben Ali'}}) }}
+                </div>
+
+                <label for="{{ registrationForm.prenom.vars.id }}">Prénom</label>
+                <div class="input-icon">
+                    <i class="fa-solid fa-user"></i>
+                    {{ form_widget(registrationForm.prenom, {'attr': {'placeholder': 'Sara'}}) }}
+                </div>
+
+                <label for="{{ registrationForm.email.vars.id }}">Adresse email</label>
+                <div class="input-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                    {{ form_widget(registrationForm.email, {'attr': {'placeholder': 'nom@exemple.com'}}) }}
+                </div>
+
+                <label for="{{ registrationForm.telephone.vars.id }}">Téléphone</label>
+                <div class="input-icon">
+                    <i class="fa-solid fa-phone"></i>
+                    {{ form_widget(registrationForm.telephone, {'attr': {'placeholder': '2X XXX XXX'}}) }}
+                </div>
+
+                <label for="{{ registrationForm.gouvernorat.vars.id }}">Gouvernorat</label>
+                {{ form_widget(registrationForm.gouvernorat) }}
+
+                <label for="{{ registrationForm.typeAbonnement.vars.id }}">Type d'abonnement</label>
+                {{ form_widget(registrationForm.typeAbonnement) }}
+
+                <label for="{{ registrationForm.plainPassword.vars.id }}">Mot de passe</label>
+                <div class="input-icon">
+                    <i class="fa-solid fa-lock"></i>
+                    {{ form_widget(registrationForm.plainPassword, {'attr': {'placeholder': '••••••••'}}) }}
+                </div>
+
+                <div class="checkbox-row">
+                    {{ form_widget(registrationForm.agreeTerms) }}
+                    <label for="{{ registrationForm.agreeTerms.vars.id }}" style="margin: 0;">J'accepte les conditions d'utilisation</label>
+                </div>
+
+                <button type="submit"><i class="fa-solid fa-user-plus"></i> S'inscrire</button>
+            {{ form_end(registrationForm) }}
+
+            <a href="{{ path('app_login') }}" class="link-secondary">Déjà un compte ? Se connecter</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

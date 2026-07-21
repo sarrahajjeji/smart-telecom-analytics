@@ -1,0 +1,114 @@
+{% extends 'admin_dashboard/base_admin.html.twig' %}
+
+{% block title %}{{ client.prenom }} {{ client.nom }}{% endblock %}
+
+{% block admin_body %}
+
+<a href="{{ path('app_admin_clients') }}" style="color: var(--tt-gray); text-decoration: none; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px;">
+    <i class="fa-solid fa-arrow-left"></i> Retour à la liste
+</a>
+
+{% for message in app.flashes('success') %}
+    <div style="background: #EAF3DE; color: #27500A; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px;">
+        {{ message }}
+    </div>
+{% endfor %}
+
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px;">
+    <div>
+        <h1 style="font-size: 24px; margin-bottom: 4px;">{{ client.prenom }} {{ client.nom }}</h1>
+        <p style="color: var(--tt-gray); font-size: 14px;">{{ client.user.email }}</p>
+
+        <div style="margin-top: 8px;">
+            {% if risqueChurn %}
+                {% if risqueChurn.niveau_risque == 'eleve' %}
+                    <span style="color: #A32D2D; background: #FCEBEB; font-size: 13px; padding: 5px 12px; border-radius: 6px; font-weight: 600;">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Risque de churn élevé ({{ (risqueChurn.probabilite_churn * 100)|round(1) }}%)
+                    </span>
+                {% elseif risqueChurn.niveau_risque == 'moyen' %}
+                    <span style="color: #B8860B; background: #FDF2D9; font-size: 13px; padding: 5px 12px; border-radius: 6px; font-weight: 600;">
+                        <i class="fa-solid fa-circle-exclamation"></i> Risque de churn moyen ({{ (risqueChurn.probabilite_churn * 100)|round(1) }}%)
+                    </span>
+                {% else %}
+                    <span style="color: #27500A; background: #EAF3DE; font-size: 13px; padding: 5px 12px; border-radius: 6px; font-weight: 600;">
+                        <i class="fa-solid fa-circle-check"></i> Risque de churn faible ({{ (risqueChurn.probabilite_churn * 100)|round(1) }}%)
+                    </span>
+                {% endif %}
+            {% endif %}
+
+            {% if segment %}
+                <span style="color: var(--tt-navy); background: rgba(10,31,110,0.06); font-size: 13px; padding: 5px 12px; border-radius: 6px; font-weight: 600; margin-left: 8px;">
+                    <i class="fa-solid fa-layer-group"></i> {{ segment }}
+                </span>
+            {% endif %}
+        </div>
+    </div>
+    <div style="display: flex; gap: 10px;">
+        <a href="{{ path('app_admin_client_edit', {id: client.id}) }}"
+           style="padding: 10px 18px; background: var(--tt-navy); color: white; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600;">
+            <i class="fa-solid fa-pen"></i> Modifier
+        </a>
+        <form method="post" action="{{ path('app_admin_client_delete', {id: client.id}) }}"
+              onsubmit="return confirm('Supprimer définitivement ce client ?');">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete-client-' ~ client.id) }}">
+            <button type="submit" style="width: auto; margin-top: 0; padding: 10px 18px; background: #FCEBEB; color: #A32D2D; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">
+                <i class="fa-solid fa-trash"></i> Supprimer
+            </button>
+        </form>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
+    <div style="background: white; border-radius: 14px; padding: 18px; box-shadow: 0 2px 12px rgba(10,31,110,0.06);">
+        <p style="font-size: 12px; color: var(--tt-gray); margin-bottom: 4px;">Téléphone</p>
+        <p style="font-size: 16px; font-weight: 600;">{{ client.telephone }}</p>
+    </div>
+    <div style="background: white; border-radius: 14px; padding: 18px; box-shadow: 0 2px 12px rgba(10,31,110,0.06);">
+        <p style="font-size: 12px; color: var(--tt-gray); margin-bottom: 4px;">Gouvernorat</p>
+        <p style="font-size: 16px; font-weight: 600;">{{ client.gouvernorat }}</p>
+    </div>
+    <div style="background: white; border-radius: 14px; padding: 18px; box-shadow: 0 2px 12px rgba(10,31,110,0.06);">
+        <p style="font-size: 12px; color: var(--tt-gray); margin-bottom: 4px;">Abonnement</p>
+        <p style="font-size: 16px; font-weight: 600;">{{ client.typeAbonnement }}</p>
+    </div>
+    <div style="background: white; border-radius: 14px; padding: 18px; box-shadow: 0 2px 12px rgba(10,31,110,0.06);">
+        <p style="font-size: 12px; color: var(--tt-gray); margin-bottom: 4px;">Inscrit le</p>
+        <p style="font-size: 16px; font-weight: 600;">{{ client.dateInscription|date('d/m/Y') }}</p>
+    </div>
+</div>
+
+<div style="background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(10,31,110,0.06);">
+    <p style="padding: 18px 20px 0; font-size: 14px; color: var(--tt-gray);">Historique de consommation</p>
+    <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px;">
+        <thead>
+            <tr style="background: #F5F6FA; text-align: left;">
+                <th style="padding: 10px 20px; color: var(--tt-gray); font-size: 12px; text-transform: uppercase;">Mois</th>
+                <th style="padding: 10px 20px; color: var(--tt-gray); font-size: 12px; text-transform: uppercase;">Data (Mo)</th>
+                <th style="padding: 10px 20px; color: var(--tt-gray); font-size: 12px; text-transform: uppercase;">Appels (min)</th>
+                <th style="padding: 10px 20px; color: var(--tt-gray); font-size: 12px; text-transform: uppercase;">SMS</th>
+                <th style="padding: 10px 20px; color: var(--tt-gray); font-size: 12px; text-transform: uppercase;">Facture</th>
+                <th style="padding: 10px 20px; color: var(--tt-gray); font-size: 12px; text-transform: uppercase;">Payée</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in consommations %}
+            <tr style="border-top: 1px solid #F0F0F0;">
+                <td style="padding: 12px 20px;">{{ c.mois }}</td>
+                <td style="padding: 12px 20px;">{{ c.data_mo|number_format(0, ',', ' ') }}</td>
+                <td style="padding: 12px 20px;">{{ c.minutes_appel }}</td>
+                <td style="padding: 12px 20px;">{{ c.sms_count }}</td>
+                <td style="padding: 12px 20px;">{{ c.montant_facture }} DT</td>
+                <td style="padding: 12px 20px;">
+                    {% if c.facture_payee %}
+                        <span style="color: #27500A; background: #EAF3DE; font-size: 12px; padding: 3px 10px; border-radius: 6px;">Payée</span>
+                    {% else %}
+                        <span style="color: #A32D2D; background: #FCEBEB; font-size: 12px; padding: 3px 10px; border-radius: 6px;">Impayée</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

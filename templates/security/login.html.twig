@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+<div class="auth-wrapper">
+    <div class="auth-visual">
+        <i class="fa-solid fa-tower-broadcast"></i>
+        <h2>Smart Telecom Analytics</h2>
+        <p>La plateforme de suivi et d'analyse de la consommation télécom.</p>
+    </div>
+
+    <div class="auth-form-side">
+        <div class="container">
+            <h1>Bon retour</h1>
+            <p class="subtitle">Connectez-vous à votre espace</p>
+
+            {% if error %}
+                <div class="alert-danger">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </div>
+            {% endif %}
+
+            <form method="post">
+                <label for="username">Adresse email</label>
+                <div class="input-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" value="{{ last_username }}" name="_username" id="username" placeholder="nom@exemple.com" autocomplete="email" required autofocus>
+                </div>
+
+                <label for="password">Mot de passe</label>
+                <div class="input-icon">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" name="_password" id="password" placeholder="••••••••" autocomplete="current-password" required>
+                </div>
+
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                <a href="{{ path('app_forgot_password_request') }}">Mot de passe oublié ?</a>
+
+               
+                <button type="submit"><i class="fa-solid fa-right-to-bracket"></i> Se connecter</button>
+            </form>
+
+            <a href="{{ path('app_register') }}" class="link-secondary">Pas encore de compte ? S'inscrire</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

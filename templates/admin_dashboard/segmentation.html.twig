@@ -1,0 +1,88 @@
+{% extends 'admin_dashboard/base_admin.html.twig' %}
+
+{% block title %}Segmentation{% endblock %}
+
+{% block admin_body %}
+
+<h1 style="font-size: 24px; margin-bottom: 4px;">Segmentation des clients</h1>
+<p style="color: var(--tt-gray); font-size: 14px; margin-bottom: 24px;">
+    Profils générés par clustering K-Means
+</p>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+    <div style="background: white; border-radius: 14px; padding: 24px; box-shadow: 0 2px 12px rgba(10,31,110,0.06);">
+        <p style="font-size: 14px; color: var(--tt-gray); margin-bottom: 16px;">Répartition des segments</p>
+        <div style="position: relative; height: 240px;">
+            <canvas id="segmentChart"></canvas>
+        </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px; justify-content: center;">
+        {% for r in repartition %}
+        <a href="{{ path('app_admin_segmentation', {segment: r.segment}) }}" style="text-decoration: none;">
+            <div style="background: white; border-radius: 14px; padding: 16px 20px; box-shadow: 0 2px 12px rgba(10,31,110,0.06); display: flex; justify-content: space-between; align-items: center; border: 2px solid {{ segment == r.segment ? 'var(--tt-navy)' : 'transparent' }};">
+                <span style="font-weight: 600; color: var(--tt-navy);">{{ r.segment }}</span>
+                <span style="font-size: 20px; font-weight: 700; color: var(--tt-navy);">{{ r.nb }}</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+{% if segment %}
+<a href="{{ path('app_admin_segmentation') }}" style="display: inline-block; margin-bottom: 16px; color: var(--tt-gray); font-size: 14px; text-decoration: none;">
+    <i class="fa-solid fa-xmark"></i> Retirer le filtre
+</a>
+{% endif %}
+
+<div style="background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(10,31,110,0.06);">
+    <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+        <thead>
+            <tr style="background: #F5F6FA; text-align: left;">
+                <th style="padding: 12px 20px; color: var(--tt-gray); font-weight: 600; font-size: 12px; text-transform: uppercase;">Client</th>
+                <th style="padding: 12px 20px; color: var(--tt-gray); font-weight: 600; font-size: 12px; text-transform: uppercase;">Gouvernorat</th>
+                <th style="padding: 12px 20px; color: var(--tt-gray); font-weight: 600; font-size: 12px; text-transform: uppercase;">Segment</th>
+                <th style="padding: 12px 20px;"></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in clients %}
+            <tr style="border-top: 1px solid #F0F0F0;">
+                <td style="padding: 12px 20px; font-weight: 600;">{{ c.prenom }} {{ c.nom }}</td>
+                <td style="padding: 12px 20px; color: var(--tt-gray);">{{ c.gouvernorat }}</td>
+                <td style="padding: 12px 20px;">
+                    <span style="background: rgba(10,31,110,0.06); color: var(--tt-navy); font-size: 12px; padding: 4px 10px; border-radius: 6px;">{{ c.segment }}</span>
+                </td>
+                <td style="padding: 12px 20px;">
+                    <a href="{{ path('app_admin_client_show', {id: c.id}) }}" style="color: var(--tt-navy); text-decoration: none; font-size: 13px;">
+                        Voir <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i>
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" style="padding: 30px; text-align: center; color: var(--tt-gray);">Aucun résultat.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('segmentChart'), {
+    type: 'doughnut',
+    data: {
+        labels: [{% for r in repartition %}'{{ r.segment }}'{{ not loop.last ? ',' }}{% endfor %}],
+        datasets: [{
+            data: [{% for r in repartition %}{{ r.nb }}{{ not loop.last ? ',' }}{% endfor %}],
+            backgroundColor: ['#0A1F6E', '#12D6C4', '#7B2FF7', '#E6007E']
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } }
+    }
+});
+</script>
+
+{% endblock %}

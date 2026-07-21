@@ -1,0 +1,89 @@
+{% extends 'admin_dashboard/base_admin.html.twig' %}
+
+{% block title %}Dashboard Admin{% endblock %}
+
+{% block admin_body %}
+
+<h1 style="font-size: 24px; margin-bottom: 4px;">Tableau de bord</h1>
+<p style="color: var(--tt-gray); font-size: 14px; margin-bottom: 28px;">
+    Données du mois : {{ dernierMois }}
+</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+
+    <div style="background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 12px rgba(10,31,110,0.06);">
+        <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(18,214,196,0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+            <i class="fa-solid fa-users" style="color: var(--tt-cyan); font-size: 18px;"></i>
+        </div>
+        <p style="font-size: 13px; color: var(--tt-gray); margin-bottom: 4px;">Clients actifs</p>
+        <p style="font-size: 26px; font-weight: 700; color: var(--tt-navy);">{{ totalClients|number_format(0, ',', ' ') }}</p>
+    </div>
+
+    <div style="background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 12px rgba(10,31,110,0.06);">
+        <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(123,47,247,0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+            <i class="fa-solid fa-sack-dollar" style="color: var(--tt-purple-start); font-size: 18px;"></i>
+        </div>
+        <p style="font-size: 13px; color: var(--tt-gray); margin-bottom: 4px;">Revenu mensuel</p>
+        <p style="font-size: 26px; font-weight: 700; color: var(--tt-navy);">{{ revenuMensuel|number_format(0, ',', ' ') }} DT</p>
+    </div>
+
+    <div style="background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 12px rgba(10,31,110,0.06);">
+        <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(230,0,126,0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+            <i class="fa-solid fa-wifi" style="color: var(--tt-pink); font-size: 18px;"></i>
+        </div>
+        <p style="font-size: 13px; color: var(--tt-gray); margin-bottom: 4px;">Consommation moyenne</p>
+        <p style="font-size: 26px; font-weight: 700; color: var(--tt-navy);">{{ consoMoyenneGo }} Go</p>
+    </div>
+
+    <div style="background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 12px rgba(10,31,110,0.06);">
+        <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(163,45,45,0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+            <i class="fa-solid fa-triangle-exclamation" style="color: #A32D2D; font-size: 18px;"></i>
+        </div>
+        <p style="font-size: 13px; color: var(--tt-gray); margin-bottom: 4px;">Factures impayées</p>
+        <p style="font-size: 26px; font-weight: 700; color: var(--tt-navy);">{{ facturesImpayees|number_format(0, ',', ' ') }}</p>
+    </div>
+
+    <a href="{{ path('app_admin_churn', {niveau: 'eleve'}) }}" style="text-decoration: none;">
+        <div style="background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 12px rgba(10,31,110,0.06);">
+            <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(163,45,45,0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                <i class="fa-solid fa-user-clock" style="color: #A32D2D; font-size: 18px;"></i>
+            </div>
+            <p style="font-size: 13px; color: var(--tt-gray); margin-bottom: 4px;">Clients à risque élevé</p>
+            <p style="font-size: 26px; font-weight: 700; color: var(--tt-navy);">{{ clientsRisqueEleve|number_format(0, ',', ' ') }}</p>
+        </div>
+    </a>
+
+</div>
+
+<div style="background: white; border-radius: 14px; padding: 24px; margin-top: 20px; box-shadow: 0 2px 12px rgba(10,31,110,0.06);">
+    <p style="font-size: 14px; color: var(--tt-gray); margin-bottom: 16px;">Évolution des abonnements</p>
+    <div style="position: relative; height: 260px;">
+        <canvas id="evolutionChart"></canvas>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('evolutionChart'), {
+    type: 'line',
+    data: {
+        labels: {{ labelsMois|json_encode|raw }},
+        datasets: [{
+            label: 'Clients actifs',
+            data: {{ dataClients|json_encode|raw }},
+            borderColor: '#0A1F6E',
+            backgroundColor: 'rgba(10, 31, 110, 0.08)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 3
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: false } }
+    }
+});
+</script>
+{% endblock %}

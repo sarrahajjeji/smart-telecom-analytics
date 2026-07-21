@@ -1,0 +1,46 @@
+{% extends 'admin_dashboard/base_admin.html.twig' %}
+
+{% block title %}Modifier {{ client.prenom }} {{ client.nom }}{% endblock %}
+
+{% block admin_body %}
+
+<a href="{{ path('app_admin_client_show', {id: client.id}) }}" style="color: var(--tt-gray); text-decoration: none; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px;">
+    <i class="fa-solid fa-arrow-left"></i> Retour au profil
+</a>
+
+<h1 style="font-size: 24px; margin-bottom: 24px;">Modifier le client</h1>
+
+<div style="background: white; border-radius: 14px; padding: 28px; max-width: 500px; box-shadow: 0 2px 12px rgba(10,31,110,0.06);">
+    <form method="post">
+        <label style="display: block; margin-bottom: 6px; font-size: 13px; color: var(--tt-gray); font-weight: 600;">Nom</label>
+        <input type="text" name="nom" value="{{ client.nom }}" required
+               style="width: 100%; padding: 11px 14px; border: 1.5px solid #E5E7EB; border-radius: 10px; font-size: 14px; margin-bottom: 16px;">
+
+        <label style="display: block; margin-bottom: 6px; font-size: 13px; color: var(--tt-gray); font-weight: 600;">Prénom</label>
+        <input type="text" name="prenom" value="{{ client.prenom }}" required
+               style="width: 100%; padding: 11px 14px; border: 1.5px solid #E5E7EB; border-radius: 10px; font-size: 14px; margin-bottom: 16px;">
+
+        <label style="display: block; margin-bottom: 6px; font-size: 13px; color: var(--tt-gray); font-weight: 600;">Téléphone</label>
+        <input type="text" name="telephone" value="{{ client.telephone }}" required
+               style="width: 100%; padding: 11px 14px; border: 1.5px solid #E5E7EB; border-radius: 10px; font-size: 14px; margin-bottom: 16px;">
+
+        <label style="display: block; margin-bottom: 6px; font-size: 13px; color: var(--tt-gray); font-weight: 600;">Gouvernorat</label>
+        <select name="gouvernorat" style="width: 100%; padding: 11px 14px; border: 1.5px solid #E5E7EB; border-radius: 10px; font-size: 14px; margin-bottom: 16px; background: white;">
+            {% for g in ['Tunis', 'Sfax', 'Sousse', 'Kasserine', 'Kairouan', 'Bizerte', 'Gabès', 'Autre'] %}
+                <option value="{{ g }}" {{ client.gouvernorat == g ? 'selected' }}>{{ g }}</option>
+            {% endfor %}
+        </select>
+
+        <label style="display: block; margin-bottom: 6px; font-size: 13px; color: var(--tt-gray); font-weight: 600;">Type d'abonnement</label>
+        <select name="typeAbonnement" style="width: 100%; padding: 11px 14px; border: 1.5px solid #E5E7EB; border-radius: 10px; font-size: 14px; margin-bottom: 24px; background: white;">
+            <option value="Prepaye" {{ client.typeAbonnement == 'Prepaye' ? 'selected' }}>Prépayé</option>
+            <option value="Postpaye" {{ client.typeAbonnement == 'Postpaye' ? 'selected' }}>Postpayé</option>
+        </select>
+
+        <button type="submit" style="width: 100%; padding: 13px; background: var(--tt-navy); color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;">
+            Enregistrer les modifications
+        </button>
+    </form>
+</div>
+
+{% endblock %}

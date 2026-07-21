@@ -18,7 +18,10 @@ framework:
             messenger.bus.default: []
 
         routing:
-            Symfony\Component\Mailer\Messenger\SendEmailMessage: async
+            # Ne pas router SendEmailMessage vers "async" tant qu'aucun worker
+            # (messenger:consume) ne tourne en permanence — sinon les emails
+            # restent bloqués en base sans jamais être envoyés.
+            # Symfony\Component\Mailer\Messenger\SendEmailMessage: async
             Symfony\Component\Notifier\Message\ChatMessage: async
             Symfony\Component\Notifier\Message\SmsMessage: async
 

@@ -1,25 +1,32 @@
-
-###> symfony/framework-bundle ###
+# Symfony
+/vendor/
+/var/
 /.env.local
 /.env.local.php
 /.env.*.local
-/config/secrets/prod/prod.decrypt.private.php
 /public/bundles/
-/var/
-/vendor/
-###< symfony/framework-bundle ###
+/public/build/
 
-###> phpunit/phpunit ###
-/phpunit.xml
-.phpunit.result.cache
-###< phpunit/phpunit ###
+# Environnement sensible - NE JAMAIS COMMIT
+.env
 
-###> symfony/phpunit-bridge ###
-.phpunit.result.cache
-/phpunit.xml
-###< symfony/phpunit-bridge ###
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.pkl
 
-###> symfony/asset-mapper ###
-/public/assets/
-/assets/vendor/
-###< symfony/asset-mapper ###
+# Notebooks
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Datasets volumineux générés
+ml/dataset_churn_prepared.csv
