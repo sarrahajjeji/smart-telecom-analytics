@@ -1,0 +1,619 @@
+2026-08-03 23:53:37,680 INFO Modèles ML chargés avec succès.
+2026-08-03 23:53:37,689 WARNING  * Debugger is active!
+2026-08-03 23:53:37,692 INFO  * Debugger PIN: 746-502-225
+2026-08-03 23:53:37,722 INFO 127.0.0.1 - - [03/Aug/2026 23:53:37] "GET /docs/ HTTP/1.1" 200 -
+2026-08-03 23:53:37,818 INFO 127.0.0.1 - - [03/Aug/2026 23:53:37] "[36mGET /flasgger_static/swagger-ui.css HTTP/1.1[0m" 304 -
+2026-08-03 23:53:37,819 INFO 127.0.0.1 - - [03/Aug/2026 23:53:37] "[36mGET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1[0m" 304 -
+2026-08-03 23:53:37,821 INFO 127.0.0.1 - - [03/Aug/2026 23:53:37] "[36mGET /flasgger_static/lib/jquery.min.js HTTP/1.1[0m" 304 -
+2026-08-03 23:53:37,821 INFO 127.0.0.1 - - [03/Aug/2026 23:53:37] "[36mGET /flasgger_static/swagger-ui-bundle.js HTTP/1.1[0m" 304 -
+2026-08-03 23:53:37,853 INFO 127.0.0.1 - - [03/Aug/2026 23:53:37] "GET /apispec_1.json HTTP/1.1" 200 -
+2026-08-03 23:53:37,860 INFO 127.0.0.1 - - [03/Aug/2026 23:53:37] "[36mGET /flasgger_static/favicon-32x32.png HTTP/1.1[0m" 304 -
+2026-08-03 23:53:56,834 ERROR Erreur assistant_ask
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\app.py", line 419, in assistant_ask
+    sql_genere = generer_sql(question)
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\assistant.py", line 66, in generer_sql
+    response = client.models.generate_content(
+        model=MODEL,
+    ...<3 lines>...
+        ),
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\models.py", line 6602, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\models.py", line 5028, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1708, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1495, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 477, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 378, in iter
+    result = action(retry_state)
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 420, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 187, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 480, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1464, in _request_once
+    httpx_request = self._httpx_client.build_request(  # type: ignore[union-attr]
+        method=http_request.method,
+    ...<3 lines>...
+        timeout=http_request.timeout,
+    )
+  File "C:\Python\Python313\Lib\site-packages\httpx\_client.py", line 367, in build_request
+    headers = self._merge_headers(headers)
+  File "C:\Python\Python313\Lib\site-packages\httpx\_client.py", line 430, in _merge_headers
+    merged_headers.update(headers)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\httpx\_models.py", line 275, in update
+    headers = Headers(headers)
+  File "C:\Python\Python313\Lib\site-packages\httpx\_models.py", line 156, in __init__
+    bytes_value = _normalize_header_value(v, encoding)
+  File "C:\Python\Python313\Lib\site-packages\httpx\_models.py", line 82, in _normalize_header_value
+    return value.encode(encoding or "ascii")
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'ascii' codec can't encode character '\xe9' in position 65: ordinal not in range(128)
+2026-08-03 23:53:56,883 INFO  * Detected change in 'C:\\Python\\Python313\\Lib\\site-packages\\tenacity\\__init__.py', reloading
+2026-08-03 23:53:56,908 INFO 127.0.0.1 - - [03/Aug/2026 23:53:56] "[35m[1mPOST /assistant/ask HTTP/1.1[0m" 500 -
+2026-08-03 23:54:00,507 INFO Modèles ML chargés avec succès.
+2026-08-03 23:54:00,515 WARNING  * Debugger is active!
+2026-08-03 23:54:00,517 INFO  * Debugger PIN: 746-502-225
+2026-08-03 23:57:09,377 INFO  * Detected change in 'C:\\Python\\Python313\\Lib\\logging\\__init__.py', reloading
+2026-08-03 23:57:12,999 INFO Modèles ML chargés avec succès.
+2026-08-03 23:57:13,005 WARNING  * Debugger is active!
+2026-08-03 23:57:13,006 INFO  * Debugger PIN: 746-502-225
+2026-08-03 23:57:19,108 INFO  * Detected change in 'C:\\Users\\hp\\Desktop\\sara\\smart-telecom-analytics\\ml-api\\app.py', reloading
+2026-08-03 23:57:23,728 INFO Modèles ML chargés avec succès.
+2026-08-03 23:57:23,737 WARNING  * Debugger is active!
+2026-08-03 23:57:23,739 INFO  * Debugger PIN: 746-502-225
+2026-08-03 23:57:27,868 INFO 127.0.0.1 - - [03/Aug/2026 23:57:27] "GET /docs/ HTTP/1.1" 200 -
+2026-08-03 23:57:27,975 INFO 127.0.0.1 - - [03/Aug/2026 23:57:27] "[36mGET /flasgger_static/swagger-ui.css HTTP/1.1[0m" 304 -
+2026-08-03 23:57:27,976 INFO 127.0.0.1 - - [03/Aug/2026 23:57:27] "[36mGET /flasgger_static/swagger-ui-bundle.js HTTP/1.1[0m" 304 -
+2026-08-03 23:57:27,977 INFO 127.0.0.1 - - [03/Aug/2026 23:57:27] "[36mGET /flasgger_static/lib/jquery.min.js HTTP/1.1[0m" 304 -
+2026-08-03 23:57:27,977 INFO 127.0.0.1 - - [03/Aug/2026 23:57:27] "[36mGET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1[0m" 304 -
+2026-08-03 23:57:28,062 INFO 127.0.0.1 - - [03/Aug/2026 23:57:28] "GET /apispec_1.json HTTP/1.1" 200 -
+2026-08-03 23:57:28,113 INFO 127.0.0.1 - - [03/Aug/2026 23:57:28] "[36mGET /flasgger_static/favicon-32x32.png HTTP/1.1[0m" 304 -
+2026-08-03 23:57:29,512 INFO 127.0.0.1 - - [03/Aug/2026 23:57:29] "GET /docs/ HTTP/1.1" 200 -
+2026-08-03 23:57:29,520 INFO 127.0.0.1 - - [03/Aug/2026 23:57:29] "[36mGET /flasgger_static/swagger-ui.css HTTP/1.1[0m" 304 -
+2026-08-03 23:57:29,521 INFO 127.0.0.1 - - [03/Aug/2026 23:57:29] "[36mGET /flasgger_static/swagger-ui-bundle.js HTTP/1.1[0m" 304 -
+2026-08-03 23:57:29,523 INFO 127.0.0.1 - - [03/Aug/2026 23:57:29] "[36mGET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1[0m" 304 -
+2026-08-03 23:57:29,525 INFO 127.0.0.1 - - [03/Aug/2026 23:57:29] "[36mGET /flasgger_static/lib/jquery.min.js HTTP/1.1[0m" 304 -
+2026-08-03 23:57:29,552 INFO 127.0.0.1 - - [03/Aug/2026 23:57:29] "GET /apispec_1.json HTTP/1.1" 200 -
+2026-08-03 23:57:29,559 INFO 127.0.0.1 - - [03/Aug/2026 23:57:29] "[36mGET /flasgger_static/favicon-32x32.png HTTP/1.1[0m" 304 -
+2026-08-03 23:57:47,180 ERROR Erreur assistant_ask
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\app.py", line 424, in assistant_ask
+    sql_genere = generer_sql(question)
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\assistant.py", line 66, in generer_sql
+    response = client.models.generate_content(
+        model=MODEL,
+    ...<3 lines>...
+        ),
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\models.py", line 6602, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\models.py", line 5028, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1708, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1495, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 477, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 378, in iter
+    result = action(retry_state)
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 420, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 187, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 480, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1464, in _request_once
+    httpx_request = self._httpx_client.build_request(  # type: ignore[union-attr]
+        method=http_request.method,
+    ...<3 lines>...
+        timeout=http_request.timeout,
+    )
+  File "C:\Python\Python313\Lib\site-packages\httpx\_client.py", line 367, in build_request
+    headers = self._merge_headers(headers)
+  File "C:\Python\Python313\Lib\site-packages\httpx\_client.py", line 430, in _merge_headers
+    merged_headers.update(headers)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\httpx\_models.py", line 275, in update
+    headers = Headers(headers)
+  File "C:\Python\Python313\Lib\site-packages\httpx\_models.py", line 156, in __init__
+    bytes_value = _normalize_header_value(v, encoding)
+  File "C:\Python\Python313\Lib\site-packages\httpx\_models.py", line 82, in _normalize_header_value
+    return value.encode(encoding or "ascii")
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'ascii' codec can't encode character '\xe9' in position 65: ordinal not in range(128)
+2026-08-03 23:57:47,191 INFO 127.0.0.1 - - [03/Aug/2026 23:57:47] "[35m[1mPOST /assistant/ask HTTP/1.1[0m" 500 -
+2026-08-04 00:07:06,983 INFO  * Detected change in 'C:\\Python\\Python313\\Lib\\os.py', reloading
+2026-08-04 00:07:12,918 INFO Modèles ML chargés avec succès.
+2026-08-04 00:07:12,928 WARNING  * Debugger is active!
+2026-08-04 00:07:12,933 INFO  * Debugger PIN: 746-502-225
+2026-08-04 00:07:14,829 INFO 127.0.0.1 - - [04/Aug/2026 00:07:14] "GET /docs/ HTTP/1.1" 200 -
+2026-08-04 00:07:14,939 INFO 127.0.0.1 - - [04/Aug/2026 00:07:14] "[36mGET /flasgger_static/swagger-ui.css HTTP/1.1[0m" 304 -
+2026-08-04 00:07:14,940 INFO 127.0.0.1 - - [04/Aug/2026 00:07:14] "[36mGET /flasgger_static/swagger-ui-bundle.js HTTP/1.1[0m" 304 -
+2026-08-04 00:07:14,942 INFO 127.0.0.1 - - [04/Aug/2026 00:07:14] "[36mGET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1[0m" 304 -
+2026-08-04 00:07:14,942 INFO 127.0.0.1 - - [04/Aug/2026 00:07:14] "[36mGET /flasgger_static/lib/jquery.min.js HTTP/1.1[0m" 304 -
+2026-08-04 00:07:15,005 INFO 127.0.0.1 - - [04/Aug/2026 00:07:15] "GET /apispec_1.json HTTP/1.1" 200 -
+2026-08-04 00:07:15,007 INFO 127.0.0.1 - - [04/Aug/2026 00:07:15] "[36mGET /flasgger_static/favicon-32x32.png HTTP/1.1[0m" 304 -
+2026-08-04 00:07:34,570 ERROR Erreur assistant_ask
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\app.py", line 424, in assistant_ask
+    sql_genere = generer_sql(question)
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\assistant.py", line 66, in generer_sql
+    response = client.models.generate_content(
+        model=MODEL,
+    ...<3 lines>...
+        ),
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\models.py", line 6602, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\models.py", line 5028, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1708, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1495, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 477, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 378, in iter
+    result = action(retry_state)
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 420, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 187, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 480, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1464, in _request_once
+    httpx_request = self._httpx_client.build_request(  # type: ignore[union-attr]
+        method=http_request.method,
+    ...<3 lines>...
+        timeout=http_request.timeout,
+    )
+  File "C:\Python\Python313\Lib\site-packages\httpx\_client.py", line 367, in build_request
+    headers = self._merge_headers(headers)
+  File "C:\Python\Python313\Lib\site-packages\httpx\_client.py", line 430, in _merge_headers
+    merged_headers.update(headers)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\httpx\_models.py", line 275, in update
+    headers = Headers(headers)
+  File "C:\Python\Python313\Lib\site-packages\httpx\_models.py", line 156, in __init__
+    bytes_value = _normalize_header_value(v, encoding)
+  File "C:\Python\Python313\Lib\site-packages\httpx\_models.py", line 82, in _normalize_header_value
+    return value.encode(encoding or "ascii")
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'ascii' codec can't encode character '\xe9' in position 65: ordinal not in range(128)
+2026-08-04 00:07:34,580 INFO 127.0.0.1 - - [04/Aug/2026 00:07:34] "[35m[1mPOST /assistant/ask HTTP/1.1[0m" 500 -
+2026-08-04 00:09:04,587 INFO  * Detected change in 'C:\\Users\\hp\\Desktop\\sara\\smart-telecom-analytics\\ml-api\\assistant.py', reloading
+2026-08-04 00:09:07,336 WARNING Clé API extraite par repli ASCII — vérifie ton .env si l'erreur persiste.
+2026-08-04 00:09:08,596 INFO Modèles ML chargés avec succès.
+2026-08-04 00:09:08,604 WARNING  * Debugger is active!
+2026-08-04 00:09:08,606 INFO  * Debugger PIN: 746-502-225
+2026-08-04 00:09:08,814 INFO 127.0.0.1 - - [04/Aug/2026 00:09:08] "GET /docs/ HTTP/1.1" 200 -
+2026-08-04 00:09:08,915 INFO 127.0.0.1 - - [04/Aug/2026 00:09:08] "[36mGET /flasgger_static/swagger-ui.css HTTP/1.1[0m" 304 -
+2026-08-04 00:09:08,916 INFO 127.0.0.1 - - [04/Aug/2026 00:09:08] "[36mGET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1[0m" 304 -
+2026-08-04 00:09:08,916 INFO 127.0.0.1 - - [04/Aug/2026 00:09:08] "[36mGET /flasgger_static/swagger-ui-bundle.js HTTP/1.1[0m" 304 -
+2026-08-04 00:09:08,917 INFO 127.0.0.1 - - [04/Aug/2026 00:09:08] "[36mGET /flasgger_static/lib/jquery.min.js HTTP/1.1[0m" 304 -
+2026-08-04 00:09:08,966 INFO 127.0.0.1 - - [04/Aug/2026 00:09:08] "GET /apispec_1.json HTTP/1.1" 200 -
+2026-08-04 00:09:09,003 INFO 127.0.0.1 - - [04/Aug/2026 00:09:09] "[36mGET /flasgger_static/favicon-32x32.png HTTP/1.1[0m" 304 -
+2026-08-04 00:09:12,872 INFO 127.0.0.1 - - [04/Aug/2026 00:09:12] "[31m[1mPOST /assistant/ask HTTP/1.1[0m" 401 -
+2026-08-04 00:09:36,810 ERROR Erreur assistant_ask
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\app.py", line 424, in assistant_ask
+    sql_genere = generer_sql(question)
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\assistant.py", line 78, in generer_sql
+    response = client.models.generate_content(
+        model=MODEL,
+    ...<3 lines>...
+        ),
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\models.py", line 6602, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\models.py", line 5028, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1708, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1495, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 477, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 378, in iter
+    result = action(retry_state)
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 420, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 187, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 480, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1472, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\google\genai\errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\google\genai\errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 401 UNAUTHENTICATED. {'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_TYPE_UNSUPPORTED', 'metadata': {'method': 'google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent', 'service': 'generativelanguage.googleapis.com'}}]}}
+2026-08-04 00:09:36,816 INFO 127.0.0.1 - - [04/Aug/2026 00:09:36] "[35m[1mPOST /assistant/ask HTTP/1.1[0m" 500 -
+2026-08-04 00:11:43,575 INFO 127.0.0.1 - - [04/Aug/2026 00:11:43] "GET /docs/ HTTP/1.1" 200 -
+2026-08-04 00:11:43,585 INFO 127.0.0.1 - - [04/Aug/2026 00:11:43] "[36mGET /flasgger_static/swagger-ui.css HTTP/1.1[0m" 304 -
+2026-08-04 00:11:43,586 INFO 127.0.0.1 - - [04/Aug/2026 00:11:43] "[36mGET /flasgger_static/lib/jquery.min.js HTTP/1.1[0m" 304 -
+2026-08-04 00:11:43,589 INFO 127.0.0.1 - - [04/Aug/2026 00:11:43] "[36mGET /flasgger_static/swagger-ui-bundle.js HTTP/1.1[0m" 304 -
+2026-08-04 00:11:43,590 INFO 127.0.0.1 - - [04/Aug/2026 00:11:43] "[36mGET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1[0m" 304 -
+2026-08-04 00:11:43,627 INFO 127.0.0.1 - - [04/Aug/2026 00:11:43] "GET /apispec_1.json HTTP/1.1" 200 -
+2026-08-04 00:11:43,632 INFO 127.0.0.1 - - [04/Aug/2026 00:11:43] "[36mGET /flasgger_static/favicon-32x32.png HTTP/1.1[0m" 304 -
+2026-08-04 00:12:01,079 ERROR Erreur assistant_ask
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\app.py", line 424, in assistant_ask
+    sql_genere = generer_sql(question)
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\assistant.py", line 78, in generer_sql
+    response = client.models.generate_content(
+        model=MODEL,
+    ...<3 lines>...
+        ),
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\models.py", line 6602, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\models.py", line 5028, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1708, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1495, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 477, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 378, in iter
+    result = action(retry_state)
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 420, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 187, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 480, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1472, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\google\genai\errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\google\genai\errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 401 UNAUTHENTICATED. {'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_TYPE_UNSUPPORTED', 'metadata': {'method': 'google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent', 'service': 'generativelanguage.googleapis.com'}}]}}
+2026-08-04 00:12:01,083 INFO 127.0.0.1 - - [04/Aug/2026 00:12:01] "[35m[1mPOST /assistant/ask HTTP/1.1[0m" 500 -
+2026-08-04 00:13:01,092 INFO  * Detected change in 'C:\\Users\\hp\\Desktop\\sara\\smart-telecom-analytics\\ml-api\\assistant.py', reloading
+2026-08-04 00:13:04,532 WARNING Clé API extraite par repli ASCII — vérifie ton .env si l'erreur persiste.
+2026-08-04 00:13:06,074 INFO Modèles ML chargés avec succès.
+2026-08-04 00:13:06,084 WARNING  * Debugger is active!
+2026-08-04 00:13:06,088 INFO  * Debugger PIN: 746-502-225
+2026-08-04 00:13:06,133 INFO 127.0.0.1 - - [04/Aug/2026 00:13:06] "GET /docs/ HTTP/1.1" 200 -
+2026-08-04 00:13:06,241 INFO 127.0.0.1 - - [04/Aug/2026 00:13:06] "[36mGET /flasgger_static/lib/jquery.min.js HTTP/1.1[0m" 304 -
+2026-08-04 00:13:06,242 INFO 127.0.0.1 - - [04/Aug/2026 00:13:06] "[36mGET /flasgger_static/swagger-ui-bundle.js HTTP/1.1[0m" 304 -
+2026-08-04 00:13:06,243 INFO 127.0.0.1 - - [04/Aug/2026 00:13:06] "[36mGET /flasgger_static/swagger-ui.css HTTP/1.1[0m" 304 -
+2026-08-04 00:13:06,244 INFO 127.0.0.1 - - [04/Aug/2026 00:13:06] "[36mGET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1[0m" 304 -
+2026-08-04 00:13:06,294 INFO 127.0.0.1 - - [04/Aug/2026 00:13:06] "GET /apispec_1.json HTTP/1.1" 200 -
+2026-08-04 00:13:06,327 INFO 127.0.0.1 - - [04/Aug/2026 00:13:06] "[36mGET /flasgger_static/favicon-32x32.png HTTP/1.1[0m" 304 -
+2026-08-04 00:13:22,213 ERROR Erreur assistant_ask
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\app.py", line 424, in assistant_ask
+    sql_genere = generer_sql(question)
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\assistant.py", line 78, in generer_sql
+    response = client.models.generate_content(
+        model=MODEL,
+    ...<3 lines>...
+        ),
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\models.py", line 6602, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\models.py", line 5028, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1708, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1495, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 477, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 378, in iter
+    result = action(retry_state)
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 420, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 187, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 480, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1472, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\google\genai\errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\google\genai\errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 401 UNAUTHENTICATED. {'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_TYPE_UNSUPPORTED', 'metadata': {'method': 'google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent', 'service': 'generativelanguage.googleapis.com'}}]}}
+2026-08-04 00:13:22,226 INFO 127.0.0.1 - - [04/Aug/2026 00:13:22] "[35m[1mPOST /assistant/ask HTTP/1.1[0m" 500 -
+2026-08-04 00:19:49,665 INFO  * Detected change in 'C:\\Users\\hp\\Desktop\\sara\\smart-telecom-analytics\\ml-api\\assistant.py', reloading
+2026-08-04 00:19:52,983 WARNING Clé API extraite par repli ASCII — vérifie ton .env si l'erreur persiste.
+2026-08-04 00:19:52,983 INFO Clé API — longueur: 104, débute par: AQ.Ab8
+2026-08-04 00:19:54,431 INFO Modèles ML chargés avec succès.
+2026-08-04 00:19:54,441 WARNING  * Debugger is active!
+2026-08-04 00:19:54,444 INFO  * Debugger PIN: 746-502-225
+2026-08-04 00:19:54,477 INFO 127.0.0.1 - - [04/Aug/2026 00:19:54] "GET /docs/ HTTP/1.1" 200 -
+2026-08-04 00:19:54,560 INFO 127.0.0.1 - - [04/Aug/2026 00:19:54] "[36mGET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1[0m" 304 -
+2026-08-04 00:19:54,562 INFO 127.0.0.1 - - [04/Aug/2026 00:19:54] "[36mGET /flasgger_static/swagger-ui.css HTTP/1.1[0m" 304 -
+2026-08-04 00:19:54,562 INFO 127.0.0.1 - - [04/Aug/2026 00:19:54] "[36mGET /flasgger_static/swagger-ui-bundle.js HTTP/1.1[0m" 304 -
+2026-08-04 00:19:54,564 INFO 127.0.0.1 - - [04/Aug/2026 00:19:54] "[36mGET /flasgger_static/lib/jquery.min.js HTTP/1.1[0m" 304 -
+2026-08-04 00:19:54,625 INFO 127.0.0.1 - - [04/Aug/2026 00:19:54] "GET /apispec_1.json HTTP/1.1" 200 -
+2026-08-04 00:19:54,628 INFO 127.0.0.1 - - [04/Aug/2026 00:19:54] "[36mGET /flasgger_static/favicon-32x32.png HTTP/1.1[0m" 304 -
+2026-08-04 00:20:11,214 ERROR Erreur assistant_ask
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\app.py", line 424, in assistant_ask
+    sql_genere = generer_sql(question)
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\assistant.py", line 84, in generer_sql
+    response = client.models.generate_content(
+        model=MODEL,
+    ...<3 lines>...
+        ),
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\models.py", line 6602, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\models.py", line 5028, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1708, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1495, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 477, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 378, in iter
+    result = action(retry_state)
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 420, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 187, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 480, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1472, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\google\genai\errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\google\genai\errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 401 UNAUTHENTICATED. {'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_TYPE_UNSUPPORTED', 'metadata': {'method': 'google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent', 'service': 'generativelanguage.googleapis.com'}}]}}
+2026-08-04 00:20:11,224 INFO 127.0.0.1 - - [04/Aug/2026 00:20:11] "[35m[1mPOST /assistant/ask HTTP/1.1[0m" 500 -
+2026-08-04 00:28:18,213 INFO  * Detected change in 'C:\\Users\\hp\\Desktop\\sara\\smart-telecom-analytics\\ml-api\\assistant.py', reloading
+2026-08-04 00:29:42,107 INFO Clé API — longueur: 53, débute par: AQ.Ab8
+2026-08-04 00:29:44,079 INFO Modèles ML chargés avec succès.
+2026-08-04 00:29:44,105 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-08-04 00:29:44,105 INFO [33mPress CTRL+C to quit[0m
+2026-08-04 00:29:44,135 INFO  * Restarting with watchdog (windowsapi)
+2026-08-04 00:29:45,957 INFO Clé API — longueur: 53, débute par: AQ.Ab8
+2026-08-04 00:29:46,904 INFO Modèles ML chargés avec succès.
+2026-08-04 00:29:46,916 WARNING  * Debugger is active!
+2026-08-04 00:29:46,922 INFO  * Debugger PIN: 746-502-225
+2026-08-04 00:29:46,972 INFO 127.0.0.1 - - [04/Aug/2026 00:29:46] "GET /docs/ HTTP/1.1" 200 -
+2026-08-04 00:29:47,126 INFO 127.0.0.1 - - [04/Aug/2026 00:29:47] "[36mGET /flasgger_static/swagger-ui-bundle.js HTTP/1.1[0m" 304 -
+2026-08-04 00:29:47,129 INFO 127.0.0.1 - - [04/Aug/2026 00:29:47] "[36mGET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1[0m" 304 -
+2026-08-04 00:29:47,130 INFO 127.0.0.1 - - [04/Aug/2026 00:29:47] "[36mGET /flasgger_static/lib/jquery.min.js HTTP/1.1[0m" 304 -
+2026-08-04 00:29:47,131 INFO 127.0.0.1 - - [04/Aug/2026 00:29:47] "[36mGET /flasgger_static/swagger-ui.css HTTP/1.1[0m" 304 -
+2026-08-04 00:29:47,224 INFO 127.0.0.1 - - [04/Aug/2026 00:29:47] "GET /apispec_1.json HTTP/1.1" 200 -
+2026-08-04 00:29:47,232 INFO 127.0.0.1 - - [04/Aug/2026 00:29:47] "[36mGET /flasgger_static/favicon-32x32.png HTTP/1.1[0m" 304 -
+2026-08-04 00:30:07,246 ERROR Erreur assistant_ask
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\app.py", line 424, in assistant_ask
+    sql_genere = generer_sql(question)
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\assistant.py", line 82, in generer_sql
+    response = client.chat.completions.create(
+        model=MODEL,
+    ...<3 lines>...
+        ],
+    )
+  File "C:\Python\Python313\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Python\Python313\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1296, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Python\Python313\Lib\site-packages\openai\_base_client.py", line 1375, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\openai\_base_client.py", line 1148, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.NotFoundError: Error code: 404 - [{'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.', 'status': 'NOT_FOUND'}}]
+2026-08-04 00:30:07,258 INFO 127.0.0.1 - - [04/Aug/2026 00:30:07] "[35m[1mPOST /assistant/ask HTTP/1.1[0m" 500 -
+2:21,009 INFO Clé API — longueur: 53, débute par: AQ.Ab8
+2026-08-04 00:31:22,373 INFO Modèles ML chargés avec succès.
+2026-08-04 00:31:22,399 WARNING  * Debugger is active!
+2026-08-04 00:31:22,407 INFO  * Debugger PIN: 746-502-225
+2026-08-04 00:31:22,490 INFO 127.0.0.1 - - [04/Aug/2026 00:31:22] "GET /docs/ HTTP/1.1" 200 -
+2026-08-04 00:31:22,683 INFO 127.0.0.1 - - [04/Aug/2026 00:31:22] "[36mGET /flasgger_static/swagger-ui.css HTTP/1.1[0m" 304 -
+2026-08-04 00:31:22,691 INFO 127.0.0.1 - - [04/Aug/2026 00:31:22] "[36mGET /flasgger_static/swagger-ui-bundle.js HTTP/1.1[0m" 304 -
+2026-08-04 00:31:22,694 INFO026-08-04 00:31:18,241 INFO  * Detected change in 'C:\\Users\\hp\\Desktop\\sara\\smart-telecom-analytics\\ml-api\\assistant.py', reloading
+2026-08-04 00:31:18,911 INFO  * Restarting with watchdog (windowsapi)
+2026-08-04 00:31 127.0.0.1 - - [04/Aug/2026 00:31:22] "[36mGET /flasgger_static/lib/jquery.min.js HTTP/1.1[0m" 304 -
+2026-08-04 00:31:22,695 INFO 127.0.0.1 - - [04/Aug/2026 00:31:22] "[36mGET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1[0m" 304 -
+2026-08-04 00:31:22,761 INFO 127.0.0.1 - - [04/Aug/2026 00:31:22] "GET /apispec_1.json HTTP/1.1" 200 -
+2026-08-04 00:31:22,766 INFO 127.0.0.1 - - [04/Aug/2026 00:31:22] "[36mGET /flasgger_static/favicon-32x32.png HTTP/1.1[0m" 304 -
+2026-08-04 00:31:47,088 ERROR Erreur assistant_ask
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\app.py", line 424, in assistant_ask
+    sql_genere = generer_sql(question)
+  File "C:\Users\hp\Desktop\sara\smart-telecom-analytics\ml-api\assistant.py", line 82, in generer_sql
+    response = client.chat.completions.create(
+        model=MODEL,
+    ...<3 lines>...
+        ],
+    )
+  File "C:\Python\Python313\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Python\Python313\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1296, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Python\Python313\Lib\site-packages\openai\_base_client.py", line 1375, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python\Python313\Lib\site-packages\openai\_base_client.py", line 1148, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.NotFoundError: Error code: 404 - [{'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.', 'status': 'NOT_FOUND'}}]
+2026-08-04 00:31:47,097 INFO 127.0.0.1 - - [04/Aug/2026 00:31:47] "[35m[1mPOST /assistant/ask HTTP/1.1[0m" 500 -
+2026-08-04 00:32:45,505 INFO  * Detected change in 'C:\\Users\\hp\\Desktop\\sara\\smart-telecom-analytics\\ml-api\\assistant.py', reloading
+2026-08-04 00:32:46,135 INFO  * Restarting with watchdog (windowsapi)
+2026-08-04 00:32:48,290 INFO Clé API — longueur: 53, débute par: AQ.Ab8
+2026-08-04 00:32:49,494 INFO Modèles ML chargés avec succès.
+2026-08-04 00:32:49,505 WARNING  * Debugger is active!
+2026-08-04 00:32:49,507 INFO  * Debugger PIN: 746-502-225
+2026-08-04 00:32:49,540 INFO 127.0.0.1 - - [04/Aug/2026 00:32:49] "GET /docs/ HTTP/1.1" 200 -
+2026-08-04 00:32:49,632 INFO 127.0.0.1 - - [04/Aug/2026 00:32:49] "[36mGET /flasgger_static/swagger-ui.css HTTP/1.1[0m" 304 -
+2026-08-04 00:32:49,633 INFO 127.0.0.1 - - [04/Aug/2026 00:32:49] "[36mGET /flasgger_static/swagger-ui-bundle.js HTTP/1.1[0m" 304 -
+2026-08-04 00:32:49,635 INFO 127.0.0.1 - - [04/Aug/2026 00:32:49] "[36mGET /flasgger_static/lib/jquery.min.js HTTP/1.1[0m" 304 -
+2026-08-04 00:32:49,636 INFO 127.0.0.1 - - [04/Aug/2026 00:32:49] "[36mGET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1[0m" 304 -
+2026-08-04 00:32:49,670 INFO 127.0.0.1 - - [04/Aug/2026 00:32:49] "GET /apispec_1.json HTTP/1.1" 200 -
+2026-08-04 00:32:49,702 INFO 127.0.0.1 - - [04/Aug/2026 00:32:49] "[36mGET /flasgger_static/favicon-32x32.png HTTP/1.1[0m" 304 -
+2026-08-04 00:33:18,617 INFO 127.0.0.1 - - [04/Aug/2026 00:33:18] "POST /assistant/ask HTTP/1.1" 200 -
+2026-08-04 00:47:02,665 INFO  * Detected change in 'C:\\Python\\Python313\\Lib\\site-packages\\flask\\__init__.py', reloading
+2026-08-04 00:47:03,470 INFO  * Restarting with watchdog (windowsapi)
+2026-08-04 00:47:05,931 INFO Clé API — longueur: 53, débute par: AQ.Ab8
+2026-08-04 00:47:08,529 INFO Modèles ML chargés avec succès.
+2026-08-04 00:47:08,542 WARNING  * Debugger is active!
+2026-08-04 00:47:08,545 INFO  * Debugger PIN: 746-502-225
+2026-12-05 21:44:29,393 INFO Clé API — longueur: 53, débute par: AQ.Ab8
+2026-12-05 21:44:38,336 INFO Modèles ML chargés avec succès.
+2026-12-05 21:44:38,392 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-12-05 21:44:38,392 INFO [33mPress CTRL+C to quit[0m
+2026-12-05 21:44:38,408 INFO  * Restarting with watchdog (windowsapi)
+2026-12-05 21:44:40,901 INFO Clé API — longueur: 53, débute par: AQ.Ab8
+2026-12-05 21:44:42,068 INFO Modèles ML chargés avec succès.
+2026-12-05 21:44:42,077 WARNING  * Debugger is active!
+2026-12-05 21:44:42,082 INFO  * Debugger PIN: 173-085-768
+2026-12-05 21:45:03,584 INFO 127.0.0.1 - - [05/Dec/2026 21:45:03] "[33mGET / HTTP/1.1[0m" 404 -
+2026-12-05 21:45:03,684 INFO 127.0.0.1 - - [05/Dec/2026 21:45:03] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-12-05 21:48:17,825 INFO 127.0.0.1 - - [05/Dec/2026 21:48:17] "GET /health HTTP/1.1" 200 -
+2026-12-05 21:48:32,058 INFO 127.0.0.1 - - [05/Dec/2026 21:48:32] "GET /docs/ HTTP/1.1" 200 -
+2026-12-05 21:48:32,195 INFO 127.0.0.1 - - [05/Dec/2026 21:48:32] "GET /flasgger_static/swagger-ui.css HTTP/1.1" 200 -
+2026-12-05 21:48:32,259 INFO 127.0.0.1 - - [05/Dec/2026 21:48:32] "GET /flasgger_static/lib/jquery.min.js HTTP/1.1" 200 -
+2026-12-05 21:48:32,509 INFO 127.0.0.1 - - [05/Dec/2026 21:48:32] "GET /flasgger_static/swagger-ui-bundle.js HTTP/1.1" 200 -
+2026-12-05 21:48:33,252 INFO 127.0.0.1 - - [05/Dec/2026 21:48:33] "GET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1" 200 -
+2026-12-05 21:48:33,296 INFO 127.0.0.1 - - [05/Dec/2026 21:48:33] "GET /apispec_1.json HTTP/1.1" 200 -
+2026-12-05 21:48:33,299 INFO 127.0.0.1 - - [05/Dec/2026 21:48:33] "GET /flasgger_static/favicon-32x32.png HTTP/1.1" 200 -
+2026-12-05 21:49:06,266 INFO 127.0.0.1 - - [05/Dec/2026 21:49:06] "POST /assistant/ask HTTP/1.1" 200 -
+2026-12-05 21:49:31,613 INFO 127.0.0.1 - - [05/Dec/2026 21:49:31] "GET /clients/top-risque?limit=10 HTTP/1.1" 200 -
+2026-12-05 21:49:47,857 INFO 127.0.0.1 - - [05/Dec/2026 21:49:47] "POST /predict-churn/batch HTTP/1.1" 200 -
+2026-12-05 21:50:02,548 INFO 127.0.0.1 - - [05/Dec/2026 21:50:02] "POST /predict-churn/batch HTTP/1.1" 200 -
+2026-12-05 21:50:12,904 INFO 127.0.0.1 - - [05/Dec/2026 21:50:12] "GET /stats/global HTTP/1.1" 200 -
+2026-12-05 22:05:31,982 INFO  * Detected change in 'C:\\Python\\Python313\\Lib\\site-packages\\openai\\auth\\__init__.py', reloading
+2026-12-05 22:05:34,849 INFO  * Restarting with watchdog (windowsapi)
+2026-12-05 22:05:41,159 INFO Clé Gemini chargée : oui
+2026-12-05 22:05:43,465 INFO Modèles ML chargés avec succès.
+2026-12-05 22:05:43,483 WARNING  * Debugger is active!
+2026-12-05 22:05:43,493 INFO  * Debugger PIN: 173-085-768
+2026-12-05 22:15:48,726 INFO 127.0.0.1 - - [05/Dec/2026 22:15:48] "GET /docs/ HTTP/1.1" 200 -
+2026-12-05 22:15:48,891 INFO 127.0.0.1 - - [05/Dec/2026 22:15:48] "[36mGET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1[0m" 304 -
+2026-12-05 22:15:48,895 INFO 127.0.0.1 - - [05/Dec/2026 22:15:48] "GET /flasgger_static/swagger-ui.css HTTP/1.1" 200 -
+2026-12-05 22:15:48,895 INFO 127.0.0.1 - - [05/Dec/2026 22:15:48] "[36mGET /flasgger_static/lib/jquery.min.js HTTP/1.1[0m" 304 -
+2026-12-05 22:15:48,895 INFO 127.0.0.1 - - [05/Dec/2026 22:15:48] "[36mGET /flasgger_static/swagger-ui-bundle.js HTTP/1.1[0m" 304 -
+2026-12-05 22:15:49,097 INFO 127.0.0.1 - - [05/Dec/2026 22:15:49] "GET /apispec_1.json HTTP/1.1" 200 -
+2026-12-05 22:15:49,102 INFO 127.0.0.1 - - [05/Dec/2026 22:15:49] "GET /flasgger_static/favicon-32x32.png HTTP/1.1" 200 -

@@ -65,10 +65,15 @@ final class ClientManageController extends AbstractController
     public function delete(Client $client, Request $request, EntityManagerInterface $em, Connection $connection): Response
     {
         if ($this->isCsrfTokenValid('delete-client-' . $client->getId(), $request->request->get('_token'))) {
-            $connection->executeStatement(
-                'DELETE FROM consommation WHERE client_id = ?',
-                [$client->getId()]
-            );
+            $clientId = $client->getId();
+            $userId = $client->getUser()->getId();
+
+            // On supprime d'abord tout ce qui référence le client / l'utilisateur,
+            // sinon MySQL refuse le DELETE (contraintes de clé étrangère).
+            $connection->executeStatement('DELETE FROM consommation WHERE client_id = ?', [$clientId]);
+            $connection->executeStatement('DELETE FROM resultats_ml WHERE client_id = ?', [$clientId]);
+            $connection->executeStatement('DELETE FROM segments_ml WHERE client_id = ?', [$clientId]);
+            $connection->executeStatement('DELETE FROM reset_password_request WHERE user_id = ?', [$userId]);
 
             $em->remove($client->getUser());
             $em->flush();

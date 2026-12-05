@@ -67,10 +67,15 @@ final class ClientEspaceController extends AbstractController
         $client = $user->getClient();
 
         if ($this->isCsrfTokenValid('delete-mon-compte', $request->request->get('_token'))) {
-            $connection->executeStatement(
-                'DELETE FROM consommation WHERE client_id = ?',
-                [$client->getId()]
-            );
+            $clientId = $client->getId();
+            $userId = $user->getId();
+
+            // On supprime d'abord tout ce qui référence le client / l'utilisateur,
+            // sinon MySQL refuse le DELETE (contraintes de clé étrangère).
+            $connection->executeStatement('DELETE FROM consommation WHERE client_id = ?', [$clientId]);
+            $connection->executeStatement('DELETE FROM resultats_ml WHERE client_id = ?', [$clientId]);
+            $connection->executeStatement('DELETE FROM segments_ml WHERE client_id = ?', [$clientId]);
+            $connection->executeStatement('DELETE FROM reset_password_request WHERE user_id = ?', [$userId]);
 
             $security->logout(false);
 
